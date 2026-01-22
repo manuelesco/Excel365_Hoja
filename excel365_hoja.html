@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Hoja en Microsoft Excel 365</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #217346 0%, #2b8856 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .intro {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+			text-align: justify;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #217346 0%, #2b8856 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 115, 70, 0.4);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #185c37 0%, #1f6b42 100%);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .component-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #217346;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .component-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .component-card h3 {
+            color: #217346;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .component-card .icon {
+            font-size: 1.2em;
+        }
+        
+        .component-image {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .component-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #217346;
+            color: #555;
+        }
+        
+        .component-card.expanded .component-details {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 1000px; }
+        }
+        
+        .component-card.expanded h3::after {
+            content: " ▼";
+            font-size: 0.8em;
+        }
+        
+        .component-card:not(.expanded) h3::after {
+            content: " ▶";
+            font-size: 0.8em;
+        }
+        
+        .tips-list {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #ffd700;
+            margin-top: 20px;
+        }
+        
+        .tips-list h3 {
+            color: #e69500;
+            margin-bottom: 15px;
+        }
+        
+        .tips-list li {
+            margin-left: 20px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        footer {
+            background: white;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #217346;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(33, 115, 70, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Introducción a Microsoft Excel 365</h1>
+            <h1>HOJA</h1>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar en la guía...">
+        </div>
+        
+        <div class="intro">
+            <h2><span class="icon">📄</span> Definición</h2>			
+			<p>Una hoja (worksheet) en Excel 365 es una cuadrícula individual (formada por filas y columnas) dentro de un libro de 
+			   trabajo (workbook) que sirve para para organizar, analizar y manipular datos, permitiendo cálculos complejos con fórmulas, 
+			   funciones y visualizaciones gráficas.
+			   <br>
+			   Cada hoja tiene su propio nombre (por defecto “Hoja1”, “Hoja2”, etc.) y se gestiona principalmente desde las pestañas 
+			   ubicadas en la parte inferior de la ventana. Puede contener datos, fórmulas, gráficos, tablas y otros elementos.
+			   <br>
+               Las hojas permiten organizar la información de forma lógica, por ejemplo: datos brutos, cálculos, reportes o 
+			   paneles de control (dashboards).
+			</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('gestión')">📑 Gestión de Hojas</button>            
+        </div>
+        
+        <div id="gestión" class="content-section active">
+            <h2>Operaciones Principales con Hojas</h2>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🖱️</span> Seleccionar Hoja</h3>
+                <div class="component-details">
+                    <p>Haz clic en la pestaña correspondiente en la parte inferior de la ventana.</p>					
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">✏️</span> Cambiar el nombre de la Hoja</h3>
+                <div class="component-details">
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Doble clic directamente sobre el nombre de la pestaña.</li>
+                        <li>Clic derecho en el nombre de la pestaña → Cambiar nombre.</li>                        
+                    </ul>
+					<br>
+                    <p>Consejo: Usa nombres descriptivos (Ventas 2025, Datos Brutos, Resumen).</p>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🎨</span> Modificar el color de la Pestaña</h3>
+                <div class="component-details">
+                    <p>Clic derecho en la pestaña → Color de pestaña → selecciona un color.</p>
+                    <p>Útil para categorizar visualmente: rojo para pendientes, verde para finalizado, azul para datos fuente, etc.</p>                    
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">👁️</span> Mostrar y ocultar una Hoja</h3>
+                <div class="component-details">
+                    <p><strong>Ocultar:</strong> Clic derecho en el nombre de la pestaña → Ocultar.</p>
+                    <p><strong>Mostrar:</strong> Clic derecho en cualquier pestaña visible → Mostrar → selecciona la hoja oculta → Aceptar.</p>
+					<br>
+                    <p>Nota: Puedes seleccionar varias hojas ocultas para mostrarlas de una vez.</p>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🖐️</span> Seleccionar varias hojas</h3>
+                <div class="component-details">
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Ctrl + clic en pestañas no consecutivas.</li>
+                        <li>Shift + clic para seleccionar rango consecutivo de pestañas.</li>
+                    </ul>
+					<br>
+                    <p>Al seleccionar varias hojas se activa el modo "Grupo de hojas" (muy útil para aplicar formato, imprimir o eliminar varias 
+					   al mismo tiempo).
+					</p>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">↔️</span> Navegar entre las hojas</h3>
+                <div class="component-details">
+                    <p><strong>Ctrl + Av Pág</strong> → Siguiente hoja (a la derecha)</p>
+                    <p><strong>Ctrl + Re Pág</strong> → Hoja anterior (a la izquierda)</p>                    
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🔄</span> Cambiar una hoja de lugar</h3>
+                <div class="component-details">
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li><strong>Arrastrar y soltar:</strong> Haz clic en la pestaña y arrástrala hacia la izquierda o derecha hasta la posición deseada</li>
+                        <li><strong>Menú contextual:</strong> Clic derecho en la pestaña → Mover o copiar → selecciona la hoja destino y posición → Aceptar</li>                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📋</span> Copiar una hoja</h3>
+                <div class="component-details">
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Mantén presionada la tecla <strong>Ctrl</strong> mientras arrastras la pestaña de la hoja hacia la posición deseada (aparece un signo + indicando copia)</li>
+                        <li>Clic derecho en la pestaña → Mover o copiar → marca la casilla <strong>Crear una copia</strong> → elige la ubicación (mismo libro u otro) y posición → Aceptar</li>                        
+                    </ul>
+					<br>
+                    <p>Consejo: Copiar una hoja es ideal para crear plantillas, versiones de respaldo o duplicar estructuras sin perder fórmulas ni formatos.</p>                   
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">➕</span> Insertar Hoja</h3>
+                <div class="component-details">
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Clic en el botón <strong>+</strong> junto a las pestañas de hoja.</li>
+                        <li>Shift + F11</li>
+                        <li>Inicio → grupo Celdas → clic en el menú desplegable de Insertar → Insertar hoja.</li>
+                        <li>Clic derecho en cualquier pestaña → Insertar → seleccionar Insertar hoja de cálculo.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🗑️</span> Eliminar Hoja</h3>
+                <div class="component-details">
+                    <p>Clic derecho en la pestaña → Eliminar</p>
+                    <p>O bien: Selecciona la hoja → Inicio → grupo Celdas → clic en el menú desplegable de Eliminar → Eliminar hoja.</p>                    
+                </div>
+            </div>
+        </div>             
+        
+        <footer>
+            <p>📚 Guía Interactiva de Excel 365</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => section.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+        
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.component-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    if (searchTerm.length > 2) {
+                        card.classList.add('expanded');
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (searchTerm === '') {
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                    card.classList.remove('expanded');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
